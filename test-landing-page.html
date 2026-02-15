@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Local Aircond Service | Fast Cleaning, Repair & Installation</title>
+  <meta name="description" content="Local aircond service: cleaning, repair, gas top-up, installation. Same-day slots available. Transparent pricing. WhatsApp us for a quote." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#101a33;
+      --muted:#a9b4d0;
+      --text:#eef2ff;
+      --brand:#58c7ff;
+      --brand2:#7c5cff;
+      --good:#3be7b5;
+      --warn:#ffdd57;
+      --border:rgba(255,255,255,.12);
+      --shadow: 0 12px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1100px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 15% 10%, rgba(88,199,255,.22), transparent 60%),
+        radial-gradient(900px 500px at 80% 20%, rgba(124,92,255,.20), transparent 60%),
+        radial-gradient(800px 500px at 50% 90%, rgba(59,231,181,.12), transparent 60%),
+        linear-gradient(180deg, #070b16, var(--bg));
+    }
+    a{color:inherit}
+
+    .container{max-width:var(--max); margin:0 auto; padding:28px 18px 70px;}
+
+    /* Top bar */
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      position:sticky; top:0;
+      padding:14px 18px;
+      margin:0 -18px;
+      background:rgba(7,11,22,.72);
+      backdrop-filter: blur(12px);
+      border-bottom:1px solid var(--border);
+      z-index:10;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 10px 30px rgba(88,199,255,.18);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:before{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 45%);
+      transform: rotate(20deg);
+    }
+    .nav{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;
+      font-size:14px;
+      color:var(--muted);
+    }
+    .nav a{ text-decoration:none; padding:8px 10px; border-radius:12px; border:1px solid transparent; }
+    .nav a:hover{ border-color:var(--border); color:var(--text); }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      text-decoration:none;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      box-shadow: none;
+      transition: transform .12s ease, background .12s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.10); }
+    .btn.primary{
+      border-color: transparent;
+      background: linear-gradient(135deg, rgba(88,199,255,.95), rgba(124,92,255,.95));
+      box-shadow: 0 12px 35px rgba(124,92,255,.18);
+    }
+    .btn.primary:hover{ background: linear-gradient(135deg, rgba(88,199,255,1), rgba(124,92,255,1)); }
+    .btn.good{
+      border-color: rgba(59,231,181,.35);
+      background: rgba(59,231,181,.12);
+    }
+
+    /* Hero */
+    .hero{ padding:34px 0 10px; display:grid; grid-template-columns: 1.2fr .8fr; gap:22px; align-items:stretch; }
+    .hero h1{ font-size: clamp(30px, 3.4vw, 52px); line-height:1.05; margin:0; }
+    .hero p{ color:var(--muted); font-size:16px; line-height:1.6; margin:14px 0 18px; }
+    .pillrow{ display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 18px; }
+    .pill{ font-size:13px; color:rgba(238,242,255,.92); border:1px solid var(--border); background: rgba(255,255,255,.05); padding:8px 10px; border-radius:999px; }
+    .cta{ display:flex; gap:10px; flex-wrap:wrap; margin: 12px 0 0; }
+
+    .card{
+      background: rgba(16,26,51,.74);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .quote{
+      padding:18px;
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .quote h3{ margin:0; font-size:16px; }
+    .quote label{ font-size:12px; color:var(--muted); display:block; margin:10px 0 6px; }
+    .quote input, .quote select, .quote textarea{
+      width:100%;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      border-radius: 14px;
+      padding:12px 12px;
+      outline:none;
+      font-size:14px;
+    }
+    .quote textarea{ min-height:84px; resize:vertical; }
+    .quote .grid{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+    .small{ font-size:12px; color:var(--muted); }
+
+    /* Sections */
+    section{ margin-top:22px; }
+    .section-title{ display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin:0 0 10px; }
+    .section-title h2{ margin:0; font-size:20px; }
+    .section-title span{ color:var(--muted); font-size:13px; }
+
+    .features{ display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; }
+    .feature{ padding:16px; }
+    .feature b{ display:block; margin:2px 0 6px; }
+    .feature p{ margin:0; color:var(--muted); line-height:1.55; font-size:14px; }
+
+    .services{ display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; }
+    .service{ padding:16px; display:flex; flex-direction:column; gap:10px; }
+    .tag{ display:inline-flex; align-items:center; gap:8px; font-size:12px; color:rgba(238,242,255,.92); }
+    .dot{ width:8px; height:8px; border-radius:999px; background: var(--brand); box-shadow: 0 0 0 4px rgba(88,199,255,.18); }
+    .service h3{ margin:0; font-size:15px; }
+    .service ul{ margin:0; padding-left:18px; color:var(--muted); font-size:13px; line-height:1.5; }
+
+    .two-col{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    .box{ padding:16px; }
+    .box h3{ margin:0 0 8px; font-size:15px; }
+    .box p, .box li{ color:var(--muted); font-size:14px; line-height:1.55; }
+    .box ul{ margin:8px 0 0; padding-left:18px; }
+
+    /* Testimonials */
+    .testimonials{ display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; }
+    .t{ padding:16px; }
+    .t .who{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; color:var(--muted); font-size:13px; }
+    .stars{ color: var(--warn); letter-spacing:1px; }
+
+    /* Footer + floating action */
+    footer{ margin-top:26px; padding:18px; color:var(--muted); font-size:13px; }
+    .floating{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      z-index:20;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero{ grid-template-columns: 1fr; }
+      .services{ grid-template-columns: repeat(2, 1fr); }
+      .features{ grid-template-columns: 1fr; }
+      .testimonials{ grid-template-columns: 1fr; }
+      .two-col{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px){
+      .quote .grid{ grid-template-columns: 1fr; }
+      .nav{ display:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-size:14px; color:var(--muted); font-weight:600; margin-bottom:2px;">Local Aircond Service</div>
+          <div style="font-size:16px; font-weight:850;">CoolFix Aircond</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#areas">Areas</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="btn" id="callBtn" href="tel:+60XXXXXXXXX" title="Tap to call">Call</a>
+        <a class="btn primary" id="waBtn" href="#contact" title="Get a quick quote">Get Quote</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <div class="pillrow">
+          <div class="pill">Same-day slots (when available)</div>
+          <div class="pill">Transparent pricing</div>
+          <div class="pill">Home & office</div>
+          <div class="pill">KL/Selangor (edit below)</div>
+        </div>
+
+        <h1>Fast, reliable aircond service — cleaning, repair, gas top-up & installation.</h1>
+        <p>
+          Keep your aircond cold, quiet, and efficient. We do thorough chemical cleaning, troubleshooting, parts replacement,
+          and new installs — with clear recommendations and no hard-sell.
+        </p>
+
+        <div class="cta">
+          <a class="btn primary" href="#contact">WhatsApp for a quote</a>
+          <a class="btn good" href="#services">See services</a>
+          <a class="btn" href="#pricing">View starting prices</a>
+        </div>
+
+        <div style="margin-top:16px; display:flex; gap:14px; flex-wrap:wrap; color:var(--muted); font-size:13px;">
+          <div>✔ 7-day workmanship guarantee (edit)</div>
+          <div>✔ Receipt/invoice available</div>
+          <div>✔ Friendly technicians</div>
+        </div>
+      </div>
+
+      <aside class="card quote" id="contact" aria-label="Quick quote">
+        <h3>Quick Quote (WhatsApp)</h3>
+        <div class="small">Fill this and tap “Send on WhatsApp”. It will open your WhatsApp with a ready-to-send message.</div>
+
+        <label for="name">Name</label>
+        <input id="name" placeholder="e.g., Amir" autocomplete="name" />
+
+        <div class="grid">
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" placeholder="e.g., 012-345 6789" inputmode="tel" autocomplete="tel" />
+          </div>
+          <div>
+            <label for="area">Area</label>
+            <input id="area" placeholder="e.g., Subang Jaya" autocomplete="address-level2" />
+          </div>
+        </div>
+
+        <div class="grid">
+          <div>
+            <label for="service">Service needed</label>
+            <select id="service">
+              <option>General cleaning</option>
+              <option>Chemical cleaning</option>
+              <option>Not cold / troubleshooting</option>
+              <option>Gas top-up</option>
+              <option>Installation / relocation</option>
+              <option>Maintenance contract (office)</option>
+            </select>
+          </div>
+          <div>
+            <label for="units">How many units?</label>
+            <select id="units">
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="notes">Details</label>
+        <textarea id="notes" placeholder="Brand/model (if known), problem symptoms, preferred date/time…"></textarea>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn primary" id="sendWa" href="#">Send on WhatsApp</a>
+          <a class="btn" id="copyMsg" href="#">Copy message</a>
+        </div>
+
+        <div class="small" id="status" aria-live="polite"></div>
+      </aside>
+    </div>
+
+    <section>
+      <div class="section-title">
+        <h2>Why people choose us</h2>
+        <span>Simple, clean, and professional service.</span>
+      </div>
+      <div class="features">
+        <div class="card feature">
+          <b>On-time & tidy</b>
+          <p>We cover the work area, keep things neat, and clean up after servicing.</p>
+        </div>
+        <div class="card feature">
+          <b>Clear diagnosis</b>
+          <p>We explain what’s wrong, what can wait, and what should be fixed now — in plain language.</p>
+        </div>
+        <div class="card feature">
+          <b>Fair pricing</b>
+          <p>Upfront starting prices and transparent add-ons only when needed (e.g., parts).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-title">
+        <h2>Services</h2>
+        <span>For home, condo, office, and shoplots.</span>
+      </div>
+      <div class="services">
+        <div class="card service">
+          <div class="tag"><span class="dot"></span> Popular</div>
+          <h3>Aircond Cleaning</h3>
+          <ul>
+            <li>Filter + blower cleaning</li>
+            <li>Drain & leak check</li>
+            <li>Cooling performance test</li>
+          </ul>
+        </div>
+        <div class="card service">
+          <div class="tag"><span class="dot"></span> Deep clean</div>
+          <h3>Chemical Wash</h3>
+          <ul>
+            <li>Coil chemical wash</li>
+            <li>Fan & drainage flush</li>
+            <li>Odour & mold reduction</li>
+          </ul>
+        </div>
+        <div class="card service">
+          <div class="tag"><span class="dot"></span> Fix</div>
+          <h3>Repair / Not Cold</h3>
+          <ul>
+            <li>Troubleshooting</li>
+            <li>Capacitor / PCB / sensor</li>
+            <li>Leak detection</li>
+          </ul>
+        </div>
+        <div class="card service">
+          <div class="tag"><span class="dot"></span> Install</div>
+          <h3>Installation</h3>
+          <ul>
+            <li>New unit installation</li>
+            <li>Relocation / dismantle</li>
+            <li>Piping & insulation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-title">
+        <h2>Starting prices (edit these)</h2>
+        <span>Final quote depends on horsepower, access, and condition.</span>
+      </div>
+      <div class="two-col">
+        <div class="card box">
+          <h3>Home service</h3>
+          <ul>
+            <li>General cleaning: <b>RM XX</b> / unit</li>
+            <li>Chemical wash: <b>RM XX</b> / unit</li>
+            <li>Gas top-up: <b>RM XX</b> (after leak check)</li>
+            <li>Inspection/troubleshoot: <b>RM XX</b> (waived if repair proceeds)</li>
+          </ul>
+          <p class="small">Tip: put real numbers here — it increases trust.</p>
+        </div>
+        <div class="card box">
+          <h3>Office / contract</h3>
+          <ul>
+            <li>Monthly/quarterly maintenance packages</li>
+            <li>Priority scheduling</li>
+            <li>Service report + invoice</li>
+          </ul>
+          <p>Message us your unit count + location and we’ll recommend a plan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="areas">
+      <div class="section-title">
+        <h2>Service areas (edit)</h2>
+        <span>Put the exact locations you cover.</span>
+      </div>
+      <div class="two-col">
+        <div class="card box">
+          <h3>Klang Valley</h3>
+          <p>Subang Jaya, Shah Alam, PJ, Puchong, USJ, Sunway, Cheras, Setapak, Ampang, Bangsar, Mont Kiara…</p>
+        </div>
+        <div class="card box">
+          <h3>Outside area?</h3>
+          <p>We can travel depending on schedule. Extra transport charges may apply.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>What customers say</h2>
+        <span>Replace with real reviews later.</span>
+      </div>
+      <div class="testimonials">
+        <div class="card t">
+          <div class="stars">★★★★★</div>
+          <p>“Technician arrived on time, explained everything, and my aircond is cold again. Recommended.”</p>
+          <div class="who"><span>— Aina</span><span>Condo owner</span></div>
+        </div>
+        <div class="card t">
+          <div class="stars">★★★★★</div>
+          <p>“Very clean work, no mess. Price was as quoted on WhatsApp.”</p>
+          <div class="who"><span>— Jason</span><span>Home</span></div>
+        </div>
+        <div class="card t">
+          <div class="stars">★★★★★</div>
+          <p>“Fast response and same-day slot. Office units serviced with report provided.”</p>
+          <div class="who"><span>— Farah</span><span>Office admin</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-title">
+        <h2>FAQ</h2>
+        <span>Short answers that reduce back-and-forth.</span>
+      </div>
+      <div class="two-col">
+        <div class="card box">
+          <h3>How often should I service?</h3>
+          <p>Most homes: every 3–4 months. Heavy usage / dusty areas: every 2–3 months.</p>
+          <h3>Do I need chemical wash?</h3>
+          <p>If there’s bad smell, weak airflow, or years without deep cleaning — chemical wash helps.</p>
+        </div>
+        <div class="card box">
+          <h3>Why is my aircond not cold?</h3>
+          <p>Common causes: dirty coil, gas leak, faulty capacitor/PCB, blocked drainage, weak compressor.</p>
+          <h3>Do you provide invoice?</h3>
+          <p>Yes — let us know if you need invoice/receipt before we come.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="card">
+      <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+        <div>
+          <b style="color:var(--text)">CoolFix Aircond</b> <span style="color:var(--muted)">• Local aircond service</span>
+          <div style="margin-top:6px;">Phone: <a href="tel:+60XXXXXXXXX">+60 XX-XXXX XXXX</a> • WhatsApp: <a id="waFooter" href="#">Click to chat</a></div>
+        </div>
+        <div style="text-align:right;">
+          <div>Hours: 9:00–18:00 (edit)</div>
+          <div class="small">© <span id="year"></span> CoolFix Aircond. All rights reserved.</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="floating" aria-label="Quick actions">
+    <a class="btn primary" id="waFloat" href="#">WhatsApp</a>
+    <a class="btn" href="#contact">Quote form</a>
+  </div>
+
+  <script>
+    // ====== EDIT THESE ======
+    const BUSINESS_NAME = "CoolFix Aircond";
+    const PHONE_E164 = "+60XXXXXXXXX"; // e.g. +60123456789
+    const WHATSAPP_E164 = "+60XXXXXXXXX"; // same format; used for wa.me link
+    const DEFAULT_AREA = "Klang Valley";
+
+    // ====== Helpers ======
+    const $ = (id) => document.getElementById(id);
+    const clean = (s) => (s || "").toString().trim();
+
+    function waLink(message){
+      // wa.me requires digits only (no +, no spaces)
+      const digits = (WHATSAPP_E164 || "").replace(/\D/g, "");
+      const text = encodeURIComponent(message);
+      return `https://wa.me/${digits}?text=${text}`;
+    }
+
+    function buildMessage(){
+      const name = clean($("name").value);
+      const phone = clean($("phone").value);
+      const area = clean($("area").value) || DEFAULT_AREA;
+      const service = clean($("service").value);
+      const units = clean($("units").value);
+      const notes = clean($("notes").value);
+
+      const lines = [
+        `Hi ${BUSINESS_NAME}, I'd like a quote for aircond service.`,
+        name ? `Name: ${name}` : null,
+        phone ? `Phone: ${phone}` : null,
+        `Area: ${area}`,
+        `Service: ${service}`,
+        `Units: ${units}`,
+        notes ? `Details: ${notes}` : null,
+        "\nPlease advise price + earliest available slot. Thank you!"
+      ].filter(Boolean);
+
+      return lines.join("\n");
+    }
+
+    function setStatus(text){
+      $("status").textContent = text || "";
+      if (text) setTimeout(()=>{ if ($("status").textContent === text) $("status").textContent = ""; }, 3500);
+    }
+
+    // ====== Wire up buttons ======
+    function refreshLinks(){
+      const msg = buildMessage();
+      const link = waLink(msg);
+
+      $("sendWa").setAttribute("href", link);
+      $("waFloat").setAttribute("href", link);
+      $("waFooter").setAttribute("href", link);
+
+      // Phone button
+      $("callBtn").setAttribute("href", `tel:${PHONE_E164}`);
+    }
+
+    ["name","phone","area","service","units","notes"].forEach(id => {
+      $(id).addEventListener("input", refreshLinks);
+      $(id).addEventListener("change", refreshLinks);
+    });
+
+    $("copyMsg").addEventListener("click", async (e) => {
+      e.preventDefault();
+      const msg = buildMessage();
+      try {
+        await navigator.clipboard.writeText(msg);
+        setStatus("Copied to clipboard.");
+      } catch {
+        // Fallback
+        const ta = document.createElement("textarea");
+        ta.value = msg;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        setStatus("Copied (fallback).");
+      }
+    });
+
+    // Defaults
+    $("area").value = DEFAULT_AREA;
+    $("year").textContent = new Date().getFullYear();
+    refreshLinks();
+  </script>
+</body>
+</html>

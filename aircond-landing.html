@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoolFix Aircond | Fast, Reliable Aircon Service in Klang Valley</title>
+  <meta name="description" content="Professional air‑conditioning cleaning, repair, gas top‑up and installation. Same‑day slots available. Transparent pricing. WhatsApp for a quote.">
+  <style>
+    /* Reset & Base */
+    :root {
+      --primary: #0077ff;
+      --primary-dark: #005fcc;
+      --accent: #00d4aa;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(0, 119, 255, 0.12);
+      --radius: 16px;
+      --max-width: 1200px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: var(--font-sans);
+      color: var(--dark);
+      background: var(--light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo span {
+      color: var(--dark);
+    }
+    .nav {
+      display: flex;
+      gap: 20px;
+    }
+    .nav a {
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+    .nav a:hover {
+      background: rgba(0, 119, 255, 0.08);
+    }
+    .cta-button {
+      background: var(--primary);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .cta-button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--gray);
+      max-width: 700px;
+      margin: 0 auto 28px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-buttons .secondary {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      background: transparent;
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 40px 0;
+    }
+    .feature-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+    .feature-card h3 {
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+    .feature-card p {
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 50px 0;
+    }
+    .service-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+    .service-card h3 {
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+    .service-card ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 10px;
+    }
+    .service-card li {
+      padding: 4px 0;
+      color: var(--gray);
+      font-size: 0.9rem;
+      position: relative;
+      padding-left: 16px;
+    }
+    .service-card li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .contact-form h2 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 16px;
+      margin-bottom: 16px;
+      transition: border 0.2s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .contact-form button {
+      width: 100%;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 40px 0;
+      margin-top: 60px;
+      text-align: center;
+    }
+    footer a {
+      color: var(--accent);
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    .copyright {
+      margin-top: 20px;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .features,
+      .services {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        CoolFix <span>Aircond</span>
+      </div>
+      <nav class="nav">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#areas">Areas</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="cta-button">Get Quote</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Fast, reliable air‑conditioning service in Klang Valley.</h1>
+        <p>Keep your air‑cond cold, quiet, and efficient. We do thorough chemical cleaning, troubleshooting, parts replacement, and new installs — with clear recommendations and no hard‑sell.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="cta-button">WhatsApp for a quote</a>
+          <a href="#services" class="cta-button secondary">See services</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <div class="feature-card">
+          <h3>On‑time & tidy</h3>
+          <p>We cover the work area, keep things neat, and clean up after servicing.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Clear diagnosis</h3>
+          <p>We explain what’s wrong, what can wait, and what should be fixed now — in plain language.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Fair pricing</h3>
+          <p>Upfront starting prices and transparent add‑ons only when needed (e.g., parts).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="services">
+      <div class="container">
+        <h2 style="grid-column: 1 / -1; text-align: center; margin-bottom: 30px;">Our Services</h2>
+        <div class="service-card">
+          <h3>Aircond Cleaning</h3>
+          <ul>
+            <li>Filter + blower cleaning</li>
+            <li>Drain & leak check</li>
+            <li>Cooling performance test</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <h3>Chemical Wash</h3>
+          <ul>
+            <li>Coil chemical wash</li>
+            <li>Fan & drainage flush</li>
+            <li>Odour & mould reduction</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <h3>Repair / Not Cold</h3>
+          <ul>
+            <li>Troubleshooting</li>
+            <li>Capacitor / PCB / sensor</li>
+            <li>Leak detection</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <h3>Installation</h3>
+          <ul>
+            <li>New unit installation</li>
+            <li>Relocation / dismantle</li>
+            <li>Piping & insulation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-form">
+          <h2>Get a Quick Quote</h2>
+          <form id="quoteForm">
+            <input type="text" placeholder="Your name" required>
+            <input type="tel" placeholder="Phone number" required>
+            <input type="text" placeholder="Area (e.g., Subang Jaya)">
+            <select required>
+              <option value="" disabled selected>Select service needed</option>
+              <option>General cleaning</option>
+              <option>Chemical wash</option>
+              <option>Not cold / troubleshooting</option>
+              <option>Gas top‑up</option>
+              <option>Installation / relocation</option>
+              <option>Maintenance contract (office)</option>
+            </select>
+            <textarea placeholder="Details (brand/model, problem symptoms, preferred date/time…)"></textarea>
+            <button type="submit" class="cta-button">Send via WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="logo" style="color: white; margin-bottom: 20px;">CoolFix Aircond</div>
+      <p>Professional air‑conditioning service for homes and offices across Klang Valley.</p>
+      <div class="footer-links">
+        <a href="tel:+60123456789">Call: +60 12‑345 6789</a>
+        <a href="https://wa.me/60123456789">WhatsApp</a>
+        <a href="mailto:hello@coolfix.com">Email</a>
+      </div>
+      <div class="copyright">
+        © 2026 CoolFix Aircond. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Form to WhatsApp
+    const form = document.getElementById('quoteForm');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = this.querySelector('input[type="text"]').value;
+      const phone = this.querySelector('input[type="tel"]').value;
+      const area = this.querySelector('input[placeholder*="Area"]').value;
+      const service = this.querySelector('select').value;
+      const details = this.querySelector('textarea').value;
+
+      const message = `Hi CoolFix Aircond, I'd like a quote for aircond service.
+Name: ${name}
+Phone: ${phone}
+Area: ${area}
+Service: ${service}
+Details: ${details}
+
+Please advise price + earliest available slot. Thank you!`;
+
+      const encoded = encodeURIComponent(message);
+      window.open(`https://wa.me/60123456789?text=${encoded}`, '_blank');
+    });
+
+    // Update year
+    document.querySelector('.copyright').innerHTML = `© ${new Date().getFullYear()} CoolFix Aircond. All rights reserved.`;
+  </script>
+</body>
+</html>

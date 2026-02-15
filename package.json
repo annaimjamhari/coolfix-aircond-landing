@@ -1,0 +1,11 @@
+{
+  "name": "coolfix-aircond-landing",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'Static site – no dev server'",
+    "build": "echo 'Static HTML – no build step'",
+    "start": "echo 'Static HTML – no start script'"
+  },
+  "devDependencies": {}
+}
